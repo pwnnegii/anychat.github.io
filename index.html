@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnyChat - Connect with Strangers</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Theme Toggle -->
+  <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()">🌙</button>
+
+  <!-- PROFILE SETUP PAGE -->
+  <div id="profile-setup" class="page active">
+    <div class="setup-container">
+      <div class="brand-header">
+        <h1 class="brand-title">AnyChat</h1>
+        <p class="brand-subtitle">Connect, Chat & Play</p>
+      </div>
+      
+      <div class="setup-card">
+        <h2>Create Your Profile</h2>
+        <form id="profile-form" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input id="username" class="form-control" required maxlength="20" autocomplete="off" placeholder="Enter your username">
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Choose Avatar</label>
+            <div class="avatar-grid">
+              <div class="avatar-option" data-avatar="👤">👤</div>
+              <div class="avatar-option" data-avatar="😀">😀</div>
+              <div class="avatar-option" data-avatar="😎">😎</div>
+              <div class="avatar-option" data-avatar="🙂">🙂</div>
+              <div class="avatar-option" data-avatar="🤗">🤗</div>
+              <div class="avatar-option" data-avatar="😊">😊</div>
+              <div class="avatar-option" data-avatar="🥳">🥳</div>
+              <div class="avatar-option" data-avatar="🤖">🤖</div>
+            </div>
+            <input type="hidden" id="avatar" required>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <select id="gender" class="form-control" required>
+              <option value="">Select your gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">Interests</label>
+            <div class="hobby-grid">
+              <span class="hobby-tag" data-hobby="Gaming">🎮 Gaming</span>
+              <span class="hobby-tag" data-hobby="Music">🎵 Music</span>
+              <span class="hobby-tag" data-hobby="Travel">✈️ Travel</span>
+              <span class="hobby-tag" data-hobby="Cooking">🍳 Cooking</span>
+              <span class="hobby-tag" data-hobby="Reading">📚 Reading</span>
+              <span class="hobby-tag" data-hobby="Sports">⚽ Sports</span>
+              <span class="hobby-tag" data-hobby="Movies">🎬 Movies</span>
+              <span class="hobby-tag" data-hobby="Art">🎨 Art</span>
+            </div>
+          </div>
+          
+          <button type="submit" class="start-chat-button">
+            <span class="button-text">🚀 Start Chatting</span>
+            <div class="button-glow"></div>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT UI PAGE -->
+  <div id="chat-ui" class="page">
+    <!-- Chat Header -->
+    <div class="chat-header">
+      <div class="partner-info">
+        <div class="partner-avatar-container">
+          <span id="partner-avatar" class="partner-avatar">👤</span>
+          <div class="online-indicator"></div>
+        </div>
+        <div class="partner-details">
+          <span id="partner-name" class="partner-name">Searching...</span>
+          <span class="partner-status">Looking for someone amazing</span>
+        </div>
+      </div>
+      
+      <div class="chat-actions">
+        <button class="action-btn games-btn" onclick="toggleGames()" title="Games">
+          🎮
+          <span class="action-label">Games</span>
+        </button>
+        <button class="action-btn voice-btn" onclick="toggleVoice()" title="Voice Message">
+          🎤
+          <span class="action-label">Voice</span>
+        </button>
+        <button class="action-btn disconnect-btn" onclick="disconnectChat()" title="Disconnect">
+          ❌
+          <span class="action-label">Leave</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Games Panel -->
+    <div id="game-panel" class="games-panel">
+      <div class="games-header">
+        <h3>🎮 Game Zone</h3>
+        <button class="close-games-btn" onclick="toggleGames()">×</button>
+      </div>
+      
+      <div class="games-grid">
+        <div class="game-card" data-game="tic-tac-toe">
+          <div class="game-icon">⭕</div>
+          <h4>Tic-Tac-Toe</h4>
+          <p>Classic 3x3 grid</p>
+          <button class="play-btn" onclick="inviteGame('tic-tac-toe')">Play</button>
+        </div>
+        
+        <div class="game-card" data-game="rock-paper-scissors">
+          <div class="game-icon">✂️</div>
+          <h4>Rock Paper Scissors</h4>
+          <p>Best of 3 rounds</p>
+          <button class="play-btn" onclick="inviteGame('rock-paper-scissors')">Play</button>
+        </div>
+        
+        <div class="game-card" data-game="20-questions">
+          <div class="game-icon">❓</div>
+          <h4>20 Questions</h4>
+          <p>Guess what I'm thinking</p>
+          <button class="play-btn" onclick="inviteGame('20-questions')">Play</button>
+        </div>
+        
+        <div class="game-card" data-game="word-association">
+          <div class="game-icon">🔤</div>
+          <h4>Word Association</h4>
+          <p>Say related words</p>
+          <button class="play-btn" onclick="inviteGame('word-association')">Play</button>
+        </div>
+        
+        <div class="game-card" data-game="emoji-story">
+          <div class="game-icon">📚</div>
+          <h4>Emoji Story</h4>
+          <p>Tell stories with emojis</p>
+          <button class="play-btn" onclick="inviteGame('emoji-story')">Play</button>
+        </div>
+        
+        <div class="game-card" data-game="would-you-rather">
+          <div class="game-icon">🤔</div>
+          <h4>Would You Rather</h4>
+          <p>Make tough choices</p>
+          <button class="play-btn" onclick="inviteGame('would-you-rather')">Play</button>
+        </div>
+      </div>
+
+      <!-- Game Areas -->
+      <div id="tic-tac-toe-game" class="game-area">
+        <h3>Tic-Tac-Toe</h3>
+        <div id="ttt-board" class="ttt-board"></div>
+        <div id="ttt-status" class="game-status"></div>
+      </div>
+
+      <div id="rps-game" class="game-area">
+        <h3>Rock Paper Scissors</h3>
+        <div class="rps-choices">
+          <button class="rps-choice" onclick="makeRPSMove('rock')">🪨<span>Rock</span></button>
+          <button class="rps-choice" onclick="makeRPSMove('paper')">📄<span>Paper</span></button>
+          <button class="rps-choice" onclick="makeRPSMove('scissors')">✂️<span>Scissors</span></button>
+        </div>
+        <div id="rps-status" class="game-status"></div>
+      </div>
+
+      <div id="questions-game" class="game-area">
+        <h3>20 Questions</h3>
+        <div id="questions-interface">
+          <div id="questions-status" class="game-status"></div>
+          <div class="question-input">
+            <input id="question-text" placeholder="Ask a yes/no question..." class="form-control">
+            <button onclick="askQuestion()" class="btn btn--primary">Ask</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="word-game" class="game-area">
+        <h3>Word Association</h3>
+        <div id="word-chain" class="word-chain"></div>
+        <div class="word-input">
+          <input id="word-text" placeholder="Enter related word..." class="form-control">
+          <button onclick="submitWord()" class="btn btn--primary">Submit</button>
+        </div>
+      </div>
+
+      <div id="emoji-game" class="game-area">
+        <h3>Emoji Story</h3>
+        <div id="story-display" class="story-display"></div>
+        <div class="emoji-input">
+          <input id="emoji-text" placeholder="Add to the story with emojis..." class="form-control">
+          <button onclick="addToStory()" class="btn btn--primary">Add</button>
+        </div>
+      </div>
+
+      <div id="rather-game" class="game-area">
+        <h3>Would You Rather</h3>
+        <div id="rather-question" class="rather-question"></div>
+        <div class="rather-choices">
+          <button id="choice-a" class="rather-choice" onclick="makeChoice('A')"></button>
+          <button id="choice-b" class="rather-choice" onclick="makeChoice('B')"></button>
+        </div>
+        <div id="rather-results" class="game-status"></div>
+      </div>
+    </div>
+
+    <!-- Voice Recorder -->
+    <div id="voice-recorder" class="voice-recorder">
+      <div class="voice-controls">
+        <div class="recording-indicator">
+          <div class="pulse-ring"></div>
+          <div class="pulse-ring"></div>
+          <div class="pulse-ring"></div>
+        </div>
+        <span class="recording-text">Recording voice message...</span>
+        <button class="stop-recording-btn" onclick="toggleVoice()">Stop</button>
+      </div>
+    </div>
+
+    <!-- Messages Area -->
+    <div id="messages" class="chat-messages"></div>
+    <div id="typing-indicator" class="typing-indicator">
+      <div class="typing-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <span class="typing-text">Partner is typing...</span>
+    </div>
+
+    <!-- Chat Input -->
+    <div class="chat-input-container">
+      <div class="chat-input">
+        <input id="message-input" class="message-input" placeholder="Type a message..." onkeypress="handleKeyPress(event)">
+        <button class="send-btn" onclick="sendMessage()">
+          <span class="send-icon">➤</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Invitation Modal -->
+  <div id="game-invitation-modal" class="modal">
+    <div class="modal-content">
+      <h3>Game Invitation</h3>
+      <div id="invitation-text"></div>
+      <div class="modal-actions">
+        <button class="btn btn--secondary" onclick="respondToInvitation(false)">Decline</button>
+        <button class="btn btn--primary" onclick="respondToInvitation(true)">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
